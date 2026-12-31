@@ -1,12 +1,12 @@
 /* Auto-generated offline precache Service Worker for AI Vocal Coach */
 const CACHE_PREFIX = "vocal-coach-offline-";
-const CACHE_NAME = "vocal-coach-offline-47f04a34c751";
+const CACHE_NAME = "vocal-coach-offline-c74f3d2b679b";
 const PRECACHE_URLS = [
   "./",
-  "./assets/index-D9ezVNbS.css",
-  "./assets/index-d0jj7dwv.js",
-  "./assets/web-BCKiwz8c.js",
-  "./assets/web-PPOMAMkk.js",
+  "./assets/index-BXpVzIfM.js",
+  "./assets/index-Q6KIVsPq.css",
+  "./assets/web-B0q82LKL.js",
+  "./assets/web-dqYFu1Ob.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
