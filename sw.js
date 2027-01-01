@@ -1,12 +1,12 @@
 /* Auto-generated offline precache Service Worker for AI Vocal Coach */
 const CACHE_PREFIX = "vocal-coach-offline-";
-const CACHE_NAME = "vocal-coach-offline-e4919b45d841";
+const CACHE_NAME = "vocal-coach-offline-72e6b349a5a1";
 const PRECACHE_URLS = [
   "./",
-  "./assets/index-2YAtF4dA.css",
-  "./assets/index-DmDuwXEy.js",
-  "./assets/web-BFNjb9LM.js",
-  "./assets/web-DhQW7uA6.js",
+  "./assets/index-BE5Mxxhk.js",
+  "./assets/index-DCug0OIE.css",
+  "./assets/web-B29aX6cA.js",
+  "./assets/web-Buxyl3e5.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -37,6 +37,11 @@ async function precacheAllAssets() {
       const response = await fetch(request);
       if (!response || !response.ok) {
         throw new Error('Precache fetch failed for ' + relativeUrl + ' (' + (response ? response.status : 'no response') + ')');
+      }
+      // A partially published deployment must not replace the last working shell.
+      if ((relativeUrl === './' || relativeUrl === './index.html') &&
+          !(await response.clone().text()).includes('content="' + CACHE_NAME + '"')) {
+        throw new Error('Precache HTML version mismatch');
       }
       const cacheable = await normalizeCacheableResponse(response.clone());
       await cache.put(targetUrl, cacheable);
